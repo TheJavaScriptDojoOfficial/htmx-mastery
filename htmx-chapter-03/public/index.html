@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTMX Chapter 03 - Triggers & Event Handling</title>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>HTMX Chapter 03</h1>
+      <p class="subtitle">Triggers & Event Handling</p>
+
+      <section class="card">
+        <h2>1. Traditional Search</h2>
+        <p class="description">
+          Nothing happens while typing. Search works only when you press Enter
+          or click the button.
+        </p>
+
+        <div class="search-box">
+          <input
+            id="traditionalSearchInput"
+            type="text"
+            placeholder="Search products..."
+          />
+          <button id="traditionalSearchButton">Search</button>
+        </div>
+
+        <div id="traditionalResults" class="results-panel">
+          Start typing, then press Enter or click Search.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. HTMX Active Search</h2>
+        <p class="description">
+          Uses <code>hx-trigger="keyup changed delay:500ms"</code>
+        </p>
+
+        <div class="search-box">
+          <input
+            type="text"
+            name="q"
+            placeholder="Search products..."
+            hx-get="/search"
+            hx-trigger="keyup changed delay:500ms"
+            hx-target="#htmxResults"
+            autocomplete="off"
+          />
+        </div>
+
+        <div id="htmxResults" class="results-panel">Start typing...</div>
+      </section>
+
+      <section class="card">
+        <h2>3. Trigger Once</h2>
+        <p class="description">
+          This button makes the request only one time using <code>once</code>.
+        </p>
+
+        <button
+          class="secondary-btn"
+          hx-get="/load-tip"
+          hx-trigger="click once"
+          hx-target="#onceResult"
+        >
+          Load Tip
+        </button>
+
+        <div id="onceResult" class="results-panel">Click the button once.</div>
+      </section>
+
+      <section class="card code-card">
+        <h2>HTMX Input Example</h2>
+        <pre><code>&lt;input
+  type="text"
+  name="q"
+  hx-get="/search"
+  hx-trigger="keyup changed delay:500ms"
+  hx-target="#htmxResults"
+/&gt;</code></pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

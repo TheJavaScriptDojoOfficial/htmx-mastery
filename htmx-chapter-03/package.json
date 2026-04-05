@@ -1,0 +1,13 @@
+{
+  "name": "htmx-chapter-03-demo",
+  "version": "1.0.0",
+  "description": "HTMX Chapter 03 - Triggers and Event Handling demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
